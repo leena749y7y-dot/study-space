@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11121d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>مساحتي الدراسية</title>
+<style>
+:root{--ink:#20233b;--muted:#777b91;--purple:#625fe8;--pale:#f0efff;--green:#39856d;--line:#ececf3;--bg:#f7f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.55}
+main{max-width:760px;margin:auto;padding:22px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 24px}.brand{font-weight:800;font-size:23px}.sub{color:var(--muted);font-size:14px}.card{background:#fff;border-radius:25px;padding:20px;margin:15px 0;box-shadow:0 8px 28px #25234a0a}.hero{padding:22px}.eyebrow{font-size:14px;color:var(--muted);font-weight:700}.heading{font-size:20px;font-weight:800;margin:4px 0 16px}.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.unit{background:#f5f5fc;border-radius:16px;text-align:center;padding:12px 4px}.unit strong{display:block;font-size:clamp(20px,6vw,32px);color:var(--purple);font-weight:800;font-variant-numeric:tabular-nums}.unit span{font-size:13px;color:var(--muted)}.unit.days{background:var(--purple)}.unit.days strong,.unit.days span{color:white}.target{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}.target input{flex:1;min-width:145px}.section-title{font-size:19px;font-weight:800;margin:24px 4px 10px}.muted{color:var(--muted);font-size:13px}.subject{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.subject:last-child{border:0}.subject-name{font-weight:700}.subject small{color:var(--muted)}input,select,textarea{font:inherit;border:1px solid #e4e4ee;border-radius:12px;padding:10px;background:white;color:var(--ink);min-width:0;width:100%}button{border:0;border-radius:12px;padding:10px 14px;background:var(--purple);color:#fff;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:var(--pale);color:var(--purple)}button.ghost{background:#f1f1f6;color:var(--ink)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}.progress{height:8px;background:#eeeef6;border-radius:20px;overflow:hidden;margin-top:8px}.bar{height:100%;background:var(--green);width:0%}.pill{display:inline-block;background:#f1f0ff;color:var(--purple);padding:4px 9px;border-radius:20px;font-size:12px}.review{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}.review p{margin:5px 0}.review-actions{display:flex;gap:7px;margin-top:8px}.review-actions button{font-size:13px}.empty{color:var(--muted);padding:12px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.tab{background:#f0f0f6;color:#55596d}.tab.active{background:var(--purple);color:white}.panel{display:none}.panel.active{display:block}.notice{background:#f7f6ff;border-radius:14px;padding:12px;color:#57577d;font-size:13px;margin-top:12px}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:110px;background:#f7f7fc;border-radius:15px;padding:12px}.stat strong{display:block;font-size:22px;color:var(--purple)}footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0 0}
+@media(max-width:390px){main{padding:14px 11px}.card{padding:16px}.count{gap:5px}.unit{padding:9px 2px}.unit span{font-size:11px}}
+
+:root{--ink:#edf0ff;--muted:#a4a9c0;--purple:#918cff;--pale:#292844;--green:#65c6a2;--line:#34364d;--bg:#11121d}
+body{background:radial-gradient(ellipse at top,#1d1d31 0%,#11121d 55%);color:var(--ink)}
+.card{background:#1c1e2d;box-shadow:0 10px 30px #0005;border:1px solid #292b40}
+.unit{background:#28293d}.unit.days{background:#625fe8}.unit.days strong,.unit.days span{color:#fff}
+input,select,textarea{background:#242638;color:var(--ink);border-color:#3a3c55}
+input::placeholder,textarea::placeholder{color:#858aa4}
+button.secondary{background:#302e50;color:#c2bfff}
+button.ghost,.tab{background:#2b2d40;color:#e3e5f5}
+.tab.active{background:#625fe8;color:white}
+.progress{background:#34364a}.bar{background:#65c6a2}
+.pill{background:#302e50;color:#c2bfff}
+.notice{background:#292840;color:#c7c5ed}
+.stat{background:#27293c}
+.review{border-color:#3a3c55}
+.subject{border-color:#34364d}
+.empty{color:#a4a9c0}
+
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><div class="brand">مساحتي الدراسية</div><div class="sub">خطوة ثابتة كل يوم</div></div><span class="pill">لوحة المتابعة</span></header>
+
+  <section class="card hero">
+    <div class="eyebrow">العدّ التنازلي لامتحانات الشهادة</div>
+    <div class="heading" id="countTitle">الوقت المتبقي</div>
+    <div class="count" aria-live="off">
+      <div class="unit days"><strong id="days">—</strong><span>يوم</span></div>
+      <div class="unit"><strong id="hours">—</strong><span>ساعة</span></div>
+      <div class="unit"><strong id="minutes">—</strong><span>دقيقة</span></div>
+      <div class="unit"><strong id="seconds">—</strong><span>ثانية</span></div>
+    </div>
+    <div class="target"><label class="muted" for="examDate">موعد الامتحان:</label><input id="examDate" type="datetime-local"><button id="saveDate">حفظ الموعد</button></div>
+    <div class="muted" id="dateNote">عدّ تنازلي يتحدث كل ثانية. عدّلي الموعد إذا كان تاريخ امتحانك مختلفًا.</div>
+  </section>
+
+  <section class="card">
+    <div class="heading">ملخص التقدم</div>
+    <div class="stats">
+      <div class="stat"><strong id="totalDone">0</strong><span class="muted">صفحة منجزة</span></div>
+      <div class="stat"><strong id="totalLeft">1573</strong><span class="muted">صفحة متبقية</span></div>
+      <div class="stat"><strong id="percent">0%</strong><span class="muted">نسبة الإنجاز</span></div>
+    </div>
+  </section>
+
+  <div class="section-title">متابعة صفحات الكتب</div>
+  <section class="card" id="books"></section>
+
+  <div class="section-title">التكرار المتباعد</div>
+  <section class="card">
+    <p class="muted">أضيفي القوانين والتعاريف والرموز والوحدات والملاحظات. ستظهر المراجعات المستحقة عند فتح اللوحة.</p>
+    <div class="row"><input id="reviewSubject" placeholder="المادة"><select id="reviewType"><option>قانون</option><option>تعريف</option><option>إشعار / ملاحظة</option><option>رمز / وحدة</option><option>أخرى</option></select></div>
+    <input id="reviewTitle" placeholder="عنوان المعلومة" style="margin-top:8px">
+    <textarea id="reviewBody" rows="3" placeholder="اكتبي المعلومة التي تريدين حفظها..." style="margin-top:8px"></textarea>
+    <button id="addReview" style="margin-top:8px">إضافة إلى المراجعة</button>
+    <div class="notice">جدول المراجعة: عند الإضافة، ثم بعد يوم، 3 أيام، 7 أيام، 14 يومًا، و30 يومًا. إذا لم تتذكري المعلومة، أعيديها غدًا.</div>
+    <div class="section-title" style="font-size:16px">المراجعات المستحقة</div><div id="reviews"></div>
+  </section>
+
+  <div class="section-title">الإنجليزية — ساعتان يوميًا</div>
+  <section class="card">
+    <div class="row"><button class="secondary" id="bookEnglish">ساعة الكتاب</button><button class="secondary" id="languageEnglish">ساعة تعلّم اللغة</button></div>
+    <p class="muted" id="englishHint">سجّلي كل ساعة بشكل منفصل بعد الانتهاء منها.</p>
+    <div id="englishLog"></div>
+  </section>
+  <section class="card">
+    <div class="heading">نسخة احتياطية</div>
+    <div class="row"><button class="secondary" id="export">تصدير بياناتي</button><label class="secondary" style="display:block;text-align:center;padding:10px;border-radius:12px;cursor:pointer">استيراد نسخة<input type="file" id="importFile" accept="application/json" style="display:none"></label></div>
+    <p class="muted">بياناتك تحفظ على هذا المتصفح والجهاز. صدّري نسخة احتياطية عند الحاجة.</p>
+  </section>
+  <footer>مساحتي الدراسية · لا يلزم إنجاز كل شيء في يوم واحد</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const defaults=[
+ ["الرياضيات 1",173],["الرياضيات 2",201],["الكيمياء",400],["الفيزياء",210],["الأحياء",245],["النحو",136],["التربية الإسلامية",208]
+];
+const KEY="study_space_v2";
+let data={books:defaults.map(x=>({name:x[0],total:x[1],done:0})),reviews:[],english:[],exam:"2027-04-24T15:00"};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.books)){data={...data,...x};}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+const $=id=>document.getElementById(id);
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderBooks(){
+ const root=$("books");root.innerHTML="";
+ data.books.forEach((b,i)=>{
+  const done=Math.max(0,Math.min(Number(b.done)||0,Number(b.total)||0)),total=Math.max(1,Number(b.total)||1),pct=Math.round(done/total*100);
+  const el=document.createElement("div");el.className="subject";
+  el.innerHTML=`<div><div class="subject-name">${escapeHTML(b.name)}</div><small>${done} من ${total} صفحة · ${pct}%</small><div class="progress"><div class="bar" style="width:${pct}%"></div></div></div><div style="width:112px"><input aria-label="الصفحات المنجزة في ${escapeHTML(b.name)}" type="number" min="0" max="${total}" value="${done}" data-book="${i}"></div>`;
+  root.appendChild(el);
+ });
+ root.querySelectorAll("input[data-book]").forEach(inp=>inp.addEventListener("change",()=>{const i=+inp.dataset.book;data.books[i].done=Math.max(0,Math.min(+inp.value||0,+data.books[i].total));save();render();}));
+}
+function renderStats(){const done=data.books.reduce((a,b)=>a+(+b.done||0),0),total=data.books.reduce((a,b)=>a+(+b.total||0),0);$("totalDone").textContent=done;$("totalLeft").textContent=Math.max(0,total-done);$("percent").textContent=(total?Math.round(done/total*100):0)+"%";}
+function renderCountdown(){
+ const target=new Date(data.exam).getTime(),now=Date.now(),diff=target-now;
+ if(!Number.isFinite(target)){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="—");return;}
+ if(diff<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");$("countTitle").textContent="وصل موعد الامتحان";return;}
+ let s=Math.floor(diff/1000),d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60);s%=60;
+ $("days").textContent=d;$("hours").textContent=String(h).padStart(2,"0");$("minutes").textContent=String(m).padStart(2,"0");$("seconds").textContent=String(s).padStart(2,"0");
+}
+function renderReviews(){
+ const root=$("reviews"),now=Date.now(),due=data.reviews.filter(r=>r.next<=now);root.innerHTML="";
+ if(!due.length){root.innerHTML='<div class="empty">ما عندك مراجعات مستحقة الآن. أحسنتِ في تنظيمها!</div>';return;}
+ due.forEach(r=>{
+  const el=document.createElement("div");el.className="review";
+  el.innerHTML=`<span class="pill">${escapeHTML(r.subject)} · ${escapeHTML(r.type)}</span><p><b>${escapeHTML(r.title)}</b></p><p>${escapeHTML(r.body)}</p><div class="review-actions"><button data-known="${r.id}">تذكّرتها</button><button class="ghost" data-again="${r.id}">أعيدها غدًا</button></div>`;
+  root.appendChild(el);
+ });
+ root.querySelectorAll("[data-known]").forEach(b=>b.onclick=()=>{let r=data.reviews.find(x=>x.id===b.dataset.known);r.step++;if(r.step>=6)data.reviews=data.reviews.filter(x=>x.id!==r.id);else r.next=Date.now()+[0,1,3,7,14,30][r.step]*86400000;save();renderReviews();});
+ root.querySelectorAll("[data-again]").forEach(b=>b.onclick=()=>{let r=data.reviews.find(x=>x.id===b.dataset.again);r.next=Date.now()+86400000;save();renderReviews();});
+}
+function renderEnglish(){const root=$("englishLog");root.innerHTML=data.english.slice(-8).reverse().map(x=>`<div class="subject"><span>${escapeHTML(x.kind)} <small>— ${escapeHTML(x.date)}</small></span><span class="pill">تم التسجيل ✓</span></div>`).join("")||'<div class="empty">لم تسجّلي جلسات بعد.</div>';}
+function render(){renderBooks();renderStats();renderReviews();renderEnglish();}
+$("saveDate").onclick=()=>{const v=$("examDate").value;if(!v){alert("اختاري تاريخ ووقت الامتحان أولًا.");return;}data.exam=v;save();renderCountdown();$("dateNote").textContent="تم حفظ الموعد المحدد.";};
+$("addReview").onclick=()=>{const subject=$("reviewSubject").value.trim(),title=$("reviewTitle").value.trim(),body=$("reviewBody").value.trim();if(!subject||!title||!body){alert("اكتبي المادة والعنوان والمعلومة.");return;}data.reviews.push({id:String(Date.now())+Math.random(),subject,type:$("reviewType").value,title,body,step:0,next:Date.now()});["reviewSubject","reviewTitle","reviewBody"].forEach(id=>$(id).value="");save();renderReviews();};
+function addEnglish(kind){data.english.push({kind,date:new Date().toLocaleString("ar")});save();renderEnglish();$("englishHint").textContent="تم تسجيل: "+kind+"."; }
+$("bookEnglish").onclick=()=>addEnglish("ساعة الكتاب");$("languageEnglish").onclick=()=>addEnglish("ساعة تعلّم اللغة");
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="study-space-backup.json";a.click();URL.revokeObjectURL(url);};
+$("importFile").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const x=JSON.parse(await f.text());if(!Array.isArray(x.books)||!Array.isArray(x.reviews))throw Error();data={...data,...x};save();$("examDate").value=data.exam;render();alert("تم استيراد النسخة.");}catch(err){alert("تعذر قراءة النسخة. تأكدي من اختيار ملف النسخة الاحتياطية.");}};
+load();$("examDate").value=data.exam;render();renderCountdown();setInterval(renderCountdown,250);
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
